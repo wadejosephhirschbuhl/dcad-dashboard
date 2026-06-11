@@ -1,0 +1,260 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model catapult_activity {
+  id                 String               @id @db.VarChar
+  name               String?              @db.VarChar
+  start_time         Int?
+  end_time           Int?
+  modified_at        String?              @db.VarChar
+  game_id            String?              @db.VarChar
+  team_name          String?              @db.VarChar
+  team               team?                @relation(fields: [team_name], references: [name], onDelete: NoAction, onUpdate: NoAction, map: "catapult_athlete_team")
+  catapult_statistic catapult_statistic[]
+}
+
+model catapult_athlete {
+  id                         String                     @id @db.VarChar
+  first_name                 String?                    @db.VarChar
+  last_name                  String?                    @db.VarChar
+  gender                     String?                    @db.VarChar
+  jersey                     String?                    @db.VarChar
+  nickname                   String?                    @db.VarChar
+  height                     Int?
+  weight                     Int?
+  date_of_birth              Int?
+  velocity_max               Int?
+  acceleration_max           Int?
+  heart_rate_max             Int?
+  player_load_max            Int?
+  image                      String?                    @db.VarChar
+  icon                       String?                    @db.VarChar
+  stroke_colour              String?                    @db.VarChar
+  fill_colour                String?                    @db.VarChar
+  trail_colour_start         String?                    @db.VarChar
+  trail_colour_end           String?                    @db.VarChar
+  is_synced                  Int?
+  is_deleted                 Int?
+  created_at                 String?                    @db.VarChar
+  modified_at                String?                    @db.VarChar
+  date_of_birth_date         String?                    @db.VarChar
+  is_demo                    String?                    @db.VarChar
+  tag_list                   String?                    @db.VarChar
+  tags                       String?                    @db.VarChar
+  current_team_id            String?                    @db.VarChar
+  max_player_load_per_minute Int?
+  position                   String?                    @db.VarChar
+  position_id                String?                    @db.VarChar
+  position_name              String?                    @db.VarChar
+  team_name                  String?                    @db.VarChar
+  team                       team?                      @relation(fields: [team_name], references: [name], onDelete: NoAction, onUpdate: NoAction, map: "catapult_athlete_team")
+  catapult_forcedecks_sync   catapult_forcedecks_sync[]
+  catapult_ignore_athlete    catapult_ignore_athlete?
+  catapult_statistic         catapult_statistic[]
+}
+
+model catapult_forcedecks_sync {
+  catapult_id          String             @db.VarChar
+  forcedecks_profileid String             @db.VarChar
+  forcedecks_groupid   String             @db.VarChar
+  catapult_athlete     catapult_athlete   @relation(fields: [catapult_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "catapult_forcedecks_sync_catapult")
+  forcedecks_profile   forcedecks_profile @relation(fields: [forcedecks_profileid, forcedecks_groupid], references: [profileid, groupid], onDelete: NoAction, onUpdate: NoAction, map: "catapult_forcedecks_sync_forcedecks")
+
+  @@id([catapult_id, forcedecks_profileid, forcedecks_groupid])
+}
+
+model catapult_ignore_athlete {
+  id               String           @id @db.VarChar
+  catapult_athlete catapult_athlete @relation(fields: [id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "catapult_ignore_athlete_id")
+}
+
+model catapult_statistic {
+  athlete_id                           String            @db.VarChar
+  activity_id                          String            @db.VarChar
+  start_time                           Int
+  period_name                          String            @db.VarChar
+  date                                 String?           @db.VarChar
+  start_time_h                         String?           @db.VarChar
+  end_time_h                           String?           @db.VarChar
+  activity_name                        String?           @db.VarChar
+  athlete_jersey                       String?           @db.VarChar
+  position_name                        String?           @db.VarChar
+  total_duration                       Decimal?          @db.Decimal
+  total_player_load                    Decimal?          @db.Decimal
+  player_load_per_minute               Decimal?          @db.Decimal
+  max_vel                              Decimal?          @db.Decimal
+  athlete_max_velocity                 Decimal?          @db.Decimal
+  max_heart_rate                       Int?
+  percentage_max_heart_rate            Decimal?          @db.Decimal
+  total_distance                       Decimal?          @db.Decimal
+  velocity_band1_total_distance        Decimal?          @db.Decimal
+  velocity_band2_total_distance        Decimal?          @db.Decimal
+  velocity_band3_total_distance        Decimal?          @db.Decimal
+  velocity_band4_total_distance        Decimal?          @db.Decimal
+  velocity_band5_total_distance        Decimal?          @db.Decimal
+  velocity_band6_total_distance        Decimal?          @db.Decimal
+  velocity_band7_total_distance        Decimal?          @db.Decimal
+  velocity_band8_total_distance        Decimal?          @db.Decimal
+  ima_band1_accel_count                Int?
+  ima_band1_decel_count                Int?
+  ima_band2_accel_count                Int?
+  ima_band2_decel_count                Int?
+  ima_band3_accel_count                Int?
+  ima_band3_decel_count                Int?
+  accel_and_decel_efforts              Int?
+  total_moderate_to_high_accels_decels Int?
+  total_hockey_stride_count            Int?
+  ihg_load_total                       Decimal?          @db.Decimal
+  ihg_down_count_total                 Int?
+  band3_force_stride_ratio             Decimal?          @db.Decimal
+  high_intensity_work_duration_total   Decimal?          @db.Decimal
+  total_num_band3_force_strides        Int?
+  trimp                                Decimal?          @db.Decimal
+  total_lineman_contact_count          Int?
+  total_qb_throw_count                 Int?
+  explosive_efforts                    Int?
+  contactinvolvement_total_count       Int?
+  catapult_activity                    catapult_activity @relation(fields: [activity_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "catapult_statistic_activity")
+  catapult_athlete                     catapult_athlete  @relation(fields: [athlete_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "catapult_statistic_athlete")
+
+  @@id([athlete_id, activity_id, start_time, period_name])
+}
+
+model catapult_statistic_parameter {
+  catapult_api_key String @db.VarChar
+  parameter_name   String @db.VarChar
+  is_used          Int?
+  team             team   @relation(fields: [catapult_api_key], references: [catapult_api_key], onDelete: NoAction, map: "catapult_athlete_team")
+
+  @@id([catapult_api_key, parameter_name])
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model forcedecks {
+  source                   String    @default("force_decks")
+  sport                    String?
+  team                     String?
+  group_id                 String?   @db.Uuid
+  profile_id               String?   @db.Uuid
+  test_id                  String?   @db.Uuid
+  recorded_utc             DateTime? @db.Timestamptz(6)
+  modified_utc             DateTime? @db.Timestamptz(6)
+  test_type                String?
+  extended_parameters_json String?
+  attributes_json          String?
+  raw_json                 String?
+  inserted_at              DateTime  @default(now()) @db.Timestamptz(6)
+
+  @@ignore
+}
+
+model forcedecks_group {
+  id                 String               @id @db.VarChar
+  name               String?              @db.VarChar
+  categoryid         String?              @db.VarChar
+  syncid             String?              @db.VarChar
+  forcedecks_profile forcedecks_profile[]
+}
+
+model forcedecks_profile {
+  profileid                           String                              @db.VarChar
+  syncid                              String?                             @db.VarChar
+  givenname                           String?                             @db.VarChar
+  familyname                          String?                             @db.VarChar
+  dateofbirth                         String?                             @db.VarChar
+  externalid                          String?                             @db.VarChar
+  beingmergedwithprofileid            String?                             @db.VarChar
+  beingmergedwithprofileexpirydateutc String?                             @db.VarChar
+  groupid                             String                              @db.VarChar
+  catapult_forcedecks_sync            catapult_forcedecks_sync[]
+  forcedecks_group                    forcedecks_group                    @relation(fields: [groupid], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "forcedecks_profile_group")
+  forcedecks_profile_not_in_catapult  forcedecks_profile_not_in_catapult?
+
+  @@id([profileid, groupid])
+}
+
+model forcedecks_profile_not_in_catapult {
+  profileid          String             @db.VarChar
+  groupid            String             @db.VarChar
+  forcedecks_profile forcedecks_profile @relation(fields: [profileid, groupid], references: [profileid, groupid], onDelete: NoAction, onUpdate: NoAction, map: "forcedecks_profile_not_in_catapult_profile")
+
+  @@id([profileid, groupid])
+}
+
+model forcedecks_result_definition {
+  resultid              Int                @id
+  resultidstring        String?            @db.VarChar
+  resultname            String?            @db.VarChar
+  resultdescription     String?            @db.VarChar
+  resultgroup           String?            @db.VarChar
+  supportsasymmetry     String?            @db.VarChar
+  isrepeatresult        String?            @db.VarChar
+  resultunit            String?            @db.VarChar
+  resultunitname        String?            @db.VarChar
+  resultunitscalefactor Decimal?           @db.Decimal
+  numberofdecimalplaces Int?
+  trenddirection        String?            @db.VarChar
+  forcedecks_trial      forcedecks_trial[]
+}
+
+model forcedecks_trial {
+  testid                       String                       @db.VarChar
+  trialid                      String                       @db.VarChar
+  athleteid                    String                       @db.VarChar
+  hubathleteid                 String?                      @db.VarChar
+  recordedutc                  String?                      @db.VarChar
+  recordedoffset               Int?
+  recordedtimezone             String?                      @db.VarChar
+  starttime                    Decimal?                     @db.Decimal
+  endtime                      Decimal?                     @db.Decimal
+  triallimb                    String?                      @db.VarChar
+  triallastmodifiedutc         String?                      @db.VarChar
+  resultid                     Int
+  value                        String?                      @db.VarChar
+  time                         Decimal?                     @db.Decimal
+  no_repeats                   Int?
+  resultlimb                   String                       @db.VarChar
+  definition_id                Int?
+  definition_result            String?                      @db.VarChar
+  definition_description       String?                      @db.VarChar
+  definition_name              String?                      @db.VarChar
+  definition_unit              String?                      @db.VarChar
+  definition_repeatable        String?                      @db.VarChar
+  definition_asymmetry         String?                      @db.VarChar
+  forcedecks_result_definition forcedecks_result_definition @relation(fields: [resultid], references: [resultid], onDelete: NoAction, onUpdate: NoAction, map: "forcedecks_trial_result_definition")
+
+  @@id([testid, trialid, athleteid, resultid, resultlimb])
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model stage_catapult_statistic {
+  athlete_id        String?
+  activity_id       String?
+  period_name       String?
+  start_time        Float?
+  position_name     String?
+  total_distance    Float?
+  total_duration    Float?
+  total_player_load Float?
+  max_heart_rate    Int?
+  max_vel           Float?
+  hsr_efforts       Int?
+  mean_heart_rate   Float?
+
+  @@ignore
+}
+
+model team {
+  name                         String                         @id @db.VarChar
+  catapult_api_key             String?                        @unique(map: "team_catapult_api_key_uni") @db.VarChar
+  catapult_team_id             String?                        @db.VarChar
+  forcedecks_group_id          String?                        @unique(map: "team_forcedecks_group_id_uni") @db.VarChar
+  catapult_activity            catapult_activity[]
+  catapult_athlete             catapult_athlete[]
+  catapult_statistic_parameter catapult_statistic_parameter[]
+}
